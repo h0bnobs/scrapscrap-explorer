@@ -78,12 +78,19 @@ editor's **Game** menu go back and forth. `/play` always opens the player page. 
   the last build of that level took on this PC when the editor knows it. If the game is running, it stops before the
   install: close the game and press TRY AGAIN (the level is not built again). A reload picks a running build or
   install up again.
+- While the level is being built, **CANCEL** stops the build, with no question: building it again brings back all a
+  build had done. The screen then says the build was cancelled, with **TRY AGAIN** and **BACK TO THE LEVEL**: nothing
+  in the game was changed, and the level's last build is as it was. If the build had finished just before CANCEL could
+  stop it, the level is not put in the game; the screen says so, and TRY AGAIN puts it in. CANCEL keeps its place on
+  the screen from the start, so it does not move while the build goes on. "Try a level now" on the first-start page
+  has the same **Cancel**.
 - When the level is in the game, the page lists how to play it and offers **TRY MORE LEVELS** and **EDIT THIS LEVEL**.
   Edit this level opens the level in the editor. A level the player page fetched (a shipped example it imported, or a level from the site) is
   copied first under a free name, as importing an example again does, so the copy is yours to change and build.
 - **OPTIONS** shows where the game is and what is in it, puts the original game back (the same as **Restore
   original** in the editor), shows the editor's version and opens the editor.
-- **QUIT** is shown only in the Windows app's own window.
+- **QUIT** is shown only in the Windows app's own window. While a level is being built it asks nothing: the build is
+  cancelled, as CANCEL does, and the app closes once it has stopped (closing the window does the same).
 
 **Builds of levels fetched for playing (the editor's disk rule).** A build is a full copy of the game's big map file,
 about 1 GB. Levels the player page imported for playing (shipped examples and levels from the site) are marked
@@ -942,6 +949,17 @@ seconds and 15% shows at once. If the editor's server has not answered for a min
 saving the level first has taken a minute, or the build runs far past its estimate, the window offers **Stop
 waiting**: a build still running on the server goes on, and the Install window shows it once it has finished. Stopped
 while the level is being saved, the build is not started.
+
+The window's one button is **Cancel build**. It asks nothing (Build again brings back all a build had done, and the
+physics keeps the areas it finished, so the next build takes them). The editor stops the build at its next safe point:
+within a quarter of a second while the physics works on its areas (its processes end at once), and otherwise within a
+few seconds, also on a level of the whole map. The window says "Cancelling the build" meanwhile, then that the build was
+cancelled, in the same place, with **Close**. The level's last build, its state (installable or not) and the game are as
+they were, and nothing half-written is left in the level's folder. Pressed while the level is still being saved, the
+build is not started. If the build had finished just before the cancel could stop it, the window says so and the Install
+window does not open by itself. Nothing in the window moves as the build goes on, so Cancel build stays where it is. In
+the Windows app, closing the window during a build cancels the build the same way, with no question, and the app closes
+once it has stopped (its title says "stopping the build" meanwhile).
 
 **Before building**, if Validation has errors, Build first lists them: for example "2 problems will make this build
 fail". Click an entry (or **Go to first problem**) to fix it, or **Build anyway** (just **Build** when none of them makes
