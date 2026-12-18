@@ -11,6 +11,7 @@
 // is ../api.js. Nothing here is shared with the editor's own page code.
 import { api } from "../api.js";
 import { playFlow } from "../playflow.js";
+import { countdown } from "../countdown.js";
 
 const STEAM = "https://store.steampowered.com/app/5279840/SCRAPSCRAP/";
 const main = document.getElementById("screen");
@@ -423,7 +424,7 @@ function siteLevelSays(id, l) {
 // ---------------------------------------------------------------- getting it ready
 // The wait screen, drawn from what the shared steps report. Overall share: the build is most of it, the install the
 // rest; the dust clears with it.
-const wait = { id: null, name: null, label: "", picture: null, view: null, edit: null, back: null, site: null };
+const wait = { id: null, name: null, label: "", picture: null, view: null, edit: null, back: null, site: null, count: countdown() };
 
 function waitScreen() {
   const segs = el("div", { class: "segs", role: "progressbar", "aria-label": "How far it is", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" },
@@ -439,6 +440,7 @@ function waitScreen() {
   show(el("div", { class: "center" }, el("div", { class: "box" }, v.tag, el("div", { class: "panel" },
     el("h1", {}, upper(wait.label)), el("div", { class: "lead" }, (wait.picture ? picture(wait.picture, "") : null), segs), v.step, v.left, v.keep, v.details))));
   wait.view = v;
+  wait.count = countdown();
   return v;
 }
 
@@ -453,11 +455,12 @@ function setShare(f) {
 
 // The time left, only when the estimate can be trusted: from this level's last build, or once the build knows what it
 // moves (a guess from the scrap grid alone is far off: say nothing then). Under a minute is said only after the pour
-// (p.early): before it, a slower run than planned can still have most of the build to come.
-function timeLeft(p) {
-  if (!p || p.remaining == null || !p.basis || p.basis === "pieces") return "";
-  if (p.remaining < 60) return p.early ? "ABOUT 1 MIN LEFT" : "LESS THAN A MINUTE LEFT";
-  return `ABOUT ${Math.ceil(p.remaining / 60)} MIN LEFT`;
+// (p.early): before it, a slower run than planned can still have most of the build to come. r: the time left as
+// counted between the server's answers (wait.count, as the Build window counts it: a small rise does not show).
+function timeLeft(p, r = p && p.remaining) {
+  if (!p || r == null || !p.basis || p.basis === "pieces") return "";
+  if (r < 60) return p.early ? "ABOUT 1 MIN LEFT" : "LESS THAN A MINUTE LEFT";
+  return `ABOUT ${Math.ceil(r / 60)} MIN LEFT`;
 }
 
 const onWait = () => route().name === "ready" && wait.view && main.contains(wait.view.step);
@@ -474,7 +477,8 @@ const flowEvents = {
     v.tag.textContent = stage === "build" ? "/ BUILDING:" : stage === "check" ? "/ GETTING READY:" : "/ PUTTING IT IN:";
     v.step.textContent = stage === "build" ? stepName(p) : stage === "install" ? "PUTTING IT IN THE GAME"
       : stage === "wait" ? "WAITING FOR ANOTHER INSTALL OR RESTORE" : "GETTING THE LEVEL READY";
-    v.left.textContent = stage === "build" ? timeLeft(p) : "";
+    if (stage === "build" && p) wait.count.take(p.remaining);
+    v.left.textContent = stage === "build" ? timeLeft(p, wait.count.left) : "";
     v.more.textContent = more || "";
     setShare(share);
   },
