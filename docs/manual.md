@@ -84,7 +84,7 @@ The lower part is the layer list, see [Layers](#layers).
 | Item | Meaning |
 |---|---|
 | This level has | What the level holds, in numbers: RAM (2 from each placed puzzle terminal), floppies (2 from each placed puzzle terminal, 4 from each placed safe), power cells (made from the scrap: 10 scrap make a cube, 3 cubes make a cell), relics, cranes and scrap pieces (poured loose pieces plus the pieces of placed buildings and safes). The game's map has RAM 28, floppies 108, power cells about 8,561, relics 18, cranes 3 and 246,106 scrap pieces. |
-| Buying everything | What buying everything in the game costs: power cells (6,289 for every player upgrade plus the unlock price of every placed crane), RAM (23 for every PC level plus the RAM price of every placed crane) and floppies (99 for every robot and machine upgrade). These are the editor's figures; the current game data (build 27323992) gives 6,405 power cells and 109 floppies for the player and robot upgrades and PC levels, and the editor's figures are being corrected. |
+| Buying everything | What buying everything in the game costs: power cells (6,405 for every player upgrade, 4,000 of them the four mega unlocks, plus the unlock price of every placed crane), RAM (23 for every PC level plus the RAM price of every placed crane) and floppies (109 for every robot and machine upgrade). The figures are from the game's data (build 27323992; F-126 in [game-facts.md](game-facts.md)). |
 | 0 errors, 0 warnings | Validation results. Notes are not counted. Click to open the Validation panel. |
 | Cursor readout (right) | Under the mouse: x and z in metres, ground height h, slope in degrees, estimated scrap pile height and pieces in that 1 m cell (the last two only where there is scrap). |
 
